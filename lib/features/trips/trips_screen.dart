@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/mileage.dart';
 import '../../data/database.dart';
+import '../../data/providers.dart';
 import 'setup_card.dart';
 import 'tracking_permissions.dart';
 import 'trip_recorder.dart';
@@ -19,6 +21,11 @@ class TripsScreen extends ConsumerWidget {
     final past = trips.where((t) => t.id != recorder.tripId).toList();
     return Scaffold(
       appBar: AppBar(title: const Text('Trips')),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => context.push('/trips/new'),
+        icon: const Icon(Icons.add),
+        label: const Text('Add trip'),
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
@@ -113,15 +120,22 @@ class _TripControl extends ConsumerWidget {
   }
 }
 
-class _TripTile extends StatelessWidget {
+class _TripTile extends ConsumerWidget {
   const _TripTile({required this.trip});
 
   final Trip trip;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final end = trip.endedAt;
     final miles = metersToMiles(trip.distanceMeters);
+    final platforms = ref.watch(platformsProvider).value ?? const [];
+    final platform = platforms
+        .where((p) => p.key == trip.platform)
+        .firstOrNull
+        ?.label;
+    final unclassified = trip.purpose == 'unclassified';
+    final scheme = Theme.of(context).colorScheme;
     return ListTile(
       leading: const Icon(Icons.route_outlined),
       title: Text('${miles.toStringAsFixed(1)} mi'),
@@ -129,9 +143,20 @@ class _TripTile extends StatelessWidget {
         [
           DateFormat('EEE, MMM d · h:mm a').format(trip.startedAt),
           if (end != null) _duration(end.difference(trip.startedAt)),
-          if (trip.purpose != 'unclassified') trip.purpose,
+          if (trip.isManual) 'manual',
         ].join(' · '),
       ),
+      trailing: Chip(
+        label: Text(
+          unclassified
+              ? 'Classify'
+              : trip.purpose == 'business'
+              ? (platform ?? 'Business')
+              : 'Personal',
+        ),
+        backgroundColor: unclassified ? scheme.errorContainer : null,
+      ),
+      onTap: () => context.push('/trips/${trip.id}'),
     );
   }
 }

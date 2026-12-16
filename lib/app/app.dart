@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/trips/address_service.dart';
 import '../features/trips/trip_recorder.dart';
 import 'router.dart';
 import 'theme.dart';
@@ -20,9 +21,11 @@ class _GigtrackAppState extends ConsumerState<GigtrackApp> {
   void initState() {
     super.initState();
     // Pick up a trip that was recording when the process was killed.
-    Future.microtask(
-      () => ref.read(tripRecorderProvider.notifier).resumeUnfinished(),
-    );
+    Future.microtask(() async {
+      await ref.read(tripRecorderProvider.notifier).resumeUnfinished();
+      // Retry addresses for trips recorded offline.
+      await ref.read(addressServiceProvider).backfill().catchError((_) {});
+    });
   }
 
   @override

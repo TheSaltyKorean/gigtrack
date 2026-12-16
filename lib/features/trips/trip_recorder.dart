@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/distance.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
+import 'address_service.dart';
 import 'location_source.dart';
 
 class RecorderState {
@@ -75,6 +76,8 @@ class TripRecorder extends Notifier<RecorderState> {
     );
     _acc = null;
     state = const RecorderState();
+    // Best effort and never blocks stopping; a later backfill retries.
+    unawaited(ref.read(addressServiceProvider).fill(id).catchError((_) {}));
   }
 
   /// Call once at app start: resumes a trip that was running when the process

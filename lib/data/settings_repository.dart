@@ -12,6 +12,7 @@ class SettingsRepository {
   static const _rateKey = 'mileage_rate_cents';
   static const _platformsKey = 'custom_platforms';
   static const _addressKey = 'lookup_addresses';
+  static const _aiKey = 'ai_fallback';
 
   Stream<String?> _watch(String key) {
     final q = _db.select(_db.appSettings)..where((t) => t.key.equals(key));
@@ -77,4 +78,11 @@ class SettingsRepository {
   Future<bool> lookupAddresses() async => (await _read(_addressKey)) != 'false';
 
   Future<void> setLookupAddresses(bool on) => _set(_addressKey, on.toString());
+
+  /// Optional AI fallback for receipts the parser can't read. Off by default.
+  Stream<bool> watchAiFallback() => _watch(_aiKey).map((v) => v == 'true');
+
+  Future<bool> aiFallback() async => (await _read(_aiKey)) == 'true';
+
+  Future<void> setAiFallback(bool on) => _set(_aiKey, on.toString());
 }

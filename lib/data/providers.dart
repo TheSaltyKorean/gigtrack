@@ -73,3 +73,7 @@ final expensesSinceProvider = StreamProvider.family<List<Expense>, DateTime>((
 final lookupAddressesProvider = StreamProvider<bool>(
   (ref) => ref.watch(settingsRepositoryProvider).watchLookupAddresses(),
 );
+
+final aiFallbackProvider = StreamProvider<bool>(
+  (ref) => ref.watch(settingsRepositoryProvider).watchAiFallback(),
+);

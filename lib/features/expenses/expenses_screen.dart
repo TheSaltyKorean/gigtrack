@@ -7,6 +7,7 @@ import '../../core/categories.dart';
 import '../../core/money.dart';
 import '../../data/database.dart';
 import '../../data/providers.dart';
+import 'ai_service.dart';
 import 'expense_draft.dart';
 import 'receipt_services.dart';
 
@@ -28,7 +29,10 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
     try {
       final text = await ref.read(receiptReaderProvider).readText(path);
       final parser = await ref.read(expenseRepositoryProvider).parser();
-      draft = ExpenseDraft(imagePath: path, parsed: parser.parse(text));
+      var parsed = parser.parse(text);
+      // Optional, off by default: asks the user's own AI key only when unsure.
+      parsed = await ref.read(aiReceiptServiceProvider).refine(text, parsed);
+      draft = ExpenseDraft(imagePath: path, parsed: parsed);
     } catch (_) {
       draft = ExpenseDraft(imagePath: path, readFailed: true);
     }

@@ -1,0 +1,8 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # Millisecond precision (default is whole seconds), needed so
+          # last-write-wins sync can order edits made within one second.
+          store_date_time_values_as_text: true

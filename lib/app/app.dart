@@ -13,6 +13,9 @@ class GigtrackApp extends ConsumerStatefulWidget {
 }
 
 class _GigtrackAppState extends ConsumerState<GigtrackApp> {
+  // One router per app instance; a global would keep its location across tests.
+  late final _router = createAppRouter();
+
   @override
   void initState() {
     super.initState();
@@ -28,7 +31,7 @@ class _GigtrackAppState extends ConsumerState<GigtrackApp> {
       title: 'gigtrack',
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
-      routerConfig: appRouter,
+      routerConfig: _router,
     );
   }
 }

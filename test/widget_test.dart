@@ -53,7 +53,7 @@ void main() {
     expect(find.byType(NavigationRail), findsNothing);
     await tester.tap(find.text('Expenses'));
     await tester.pumpAndSettle();
-    expect(find.text('Expenses coming soon'), findsOneWidget);
+    expect(find.textContaining('No expenses yet'), findsOneWidget);
     await disposeApp(tester, db);
   });
 

@@ -1,13 +1,15 @@
 import 'package:go_router/go_router.dart';
 
 import '../features/dashboard/dashboard_screen.dart';
+import '../features/expenses/expense_draft.dart';
+import '../features/expenses/expense_form_screen.dart';
 import '../features/expenses/expenses_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/trips/trip_form_screen.dart';
 import '../features/trips/trips_screen.dart';
 import 'shell.dart';
 
-final appRouter = GoRouter(
+GoRouter createAppRouter() => GoRouter(
   initialLocation: '/trips',
   routes: [
     StatefulShellRoute.indexedStack(
@@ -34,6 +36,18 @@ final appRouter = GoRouter(
             GoRoute(
               path: '/expenses',
               builder: (_, _) => const ExpensesScreen(),
+              routes: [
+                GoRoute(
+                  path: 'new',
+                  builder: (_, state) =>
+                      ExpenseFormScreen(draft: state.extra as ExpenseDraft?),
+                ),
+                GoRoute(
+                  path: ':id',
+                  builder: (_, state) =>
+                      ExpenseFormScreen(expenseId: state.pathParameters['id']),
+                ),
+              ],
             ),
           ],
         ),

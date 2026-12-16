@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "dev.gigtrack.gigtrack"
-    compileSdk = 36
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

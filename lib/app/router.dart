@@ -4,6 +4,7 @@ import '../features/dashboard/dashboard_screen.dart';
 import '../features/expenses/expense_draft.dart';
 import '../features/expenses/expense_form_screen.dart';
 import '../features/expenses/expenses_screen.dart';
+import '../features/export/export_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/trips/trip_form_screen.dart';
 import '../features/trips/trips_screen.dart';
@@ -64,6 +65,12 @@ GoRouter createAppRouter() => GoRouter(
             GoRoute(
               path: '/settings',
               builder: (_, _) => const SettingsScreen(),
+              routes: [
+                GoRoute(
+                  path: 'export',
+                  builder: (_, _) => const ExportScreen(),
+                ),
+              ],
             ),
           ],
         ),

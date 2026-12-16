@@ -4,13 +4,8 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/mileage.dart';
+import '../../core/trip_labels.dart';
 import '../../data/providers.dart';
-
-const tripPhases = {
-  'waiting': 'Waiting for a ride',
-  'to_pickup': 'To pickup',
-  'with_passenger': 'With passenger',
-};
 
 /// Edits an existing trip ([tripId]) or adds a forgotten one (null).
 class TripFormScreen extends ConsumerStatefulWidget {

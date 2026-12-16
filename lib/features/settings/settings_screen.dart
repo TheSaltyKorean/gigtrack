@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/providers.dart';
@@ -30,6 +31,15 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const Divider(),
           const PlatformsSection(),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.ios_share),
+            title: const Text('Export reports'),
+            subtitle: const Text(
+              'Mileage log, expenses and a PDF for tax time',
+            ),
+            onTap: () => context.push('/settings/export'),
+          ),
         ],
       ),
     );

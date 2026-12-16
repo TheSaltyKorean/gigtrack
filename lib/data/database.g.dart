@@ -3250,6 +3250,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     merchants,
     appSettings,
   ];
+  @override
+  DriftDatabaseOptions get options =>
+      const DriftDatabaseOptions(storeDateTimeAsText: true);
 }
 
 typedef $$VehiclesTableCreateCompanionBuilder = VehiclesCompanion Function({

@@ -1,0 +1,70 @@
+import 'dart:convert';
+
+import '../core/mileage.dart';
+import '../core/platforms.dart';
+import 'database.dart';
+
+class SettingsRepository {
+  SettingsRepository(this._db);
+
+  final AppDatabase _db;
+
+  static const _rateKey = 'mileage_rate_cents';
+  static const _platformsKey = 'custom_platforms';
+
+  Stream<String?> _watch(String key) {
+    final q = _db.select(_db.appSettings)..where((t) => t.key.equals(key));
+    return q.watchSingleOrNull().map((r) => r?.value);
+  }
+
+  Future<void> _set(String key, String value) => _db
+      .into(_db.appSettings)
+      .insertOnConflictUpdate(
+        AppSettingsCompanion.insert(key: key, value: value),
+      );
+
+  Stream<double> watchMileageRateCents() =>
+      _watch(_rateKey)
+          .map((v) => double.tryParse(v ?? '') ?? defaultMileageRateCents);
+
+  Future<void> setMileageRateCents(double cents) =>
+      _set(_rateKey, cents.toString());
+
+  Future<String?> _read(String key) async {
+    final row = await (_db.select(
+      _db.appSettings,
+    )..where((t) => t.key.equals(key))).getSingleOrNull();
+    return row?.value;
+  }
+
+  static List<Platform> _custom(String? json) => json == null
+      ? <Platform>[]
+      : (jsonDecode(json) as List)
+            .map((e) => Platform.fromJson(e as Map<String, dynamic>))
+            .toList();
+
+  /// Built-in platforms followed by the user's custom ones.
+  Stream<List<Platform>> watchPlatforms() =>
+      _watch(_platformsKey).map((v) => [...defaultPlatforms, ..._custom(v)]);
+
+  Future<void> _saveCustom(List<Platform> list) =>
+      _set(_platformsKey, jsonEncode(list.map((p) => p.toJson()).toList()));
+
+  /// Returns false if the name is empty or already used.
+  Future<bool> addPlatform(String label) async {
+    final name = label.trim();
+    final key = platformKey(name);
+    if (key.isEmpty) return false;
+    final custom = _custom(await _read(_platformsKey));
+    if ([...defaultPlatforms, ...custom].any((p) => p.key == key)) {
+      return false;
+    }
+    await _saveCustom([...custom, Platform(key, name)]);
+    return true;
+  }
+
+  Future<void> removePlatform(String key) async {
+    final custom = _custom(await _read(_platformsKey));
+    await _saveCustom(custom.where((p) => p.key != key).toList());
+  }
+}

@@ -26,3 +26,8 @@ Flutter (Dart) Android app: gig-driver mileage and expense tracker. Open source,
 - Never push to `main`. Branch `feat/<name>`, small commits, open a PR.
 - CI (`analyze`, `test`, debug build) must pass. Squash-merge when green.
 - After merging: `git switch main && git pull --ff-only && git fetch --prune`, delete the merged local branch.
+
+## Gotchas
+- `pubspec.yaml` pins `analyzer: 14.7.0` via `dependency_overrides`: build_runner 2.16.x crashes with analyzer 14.8.0. Remove when build_runner supports it.
+- Generated `*.g.dart` files are committed; regenerate after editing `lib/data/tables.dart`.
+- This repo uses SHA-256 git hashes; CI needs `actions/checkout@v7` or newer.

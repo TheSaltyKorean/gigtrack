@@ -45,6 +45,15 @@ void main() {
     expect(find.text('Camry'), findsOneWidget);
     expect(find.text('default'), findsOneWidget);
 
+    // The list is long now; bring the platform chip above the nav bar.
+    await tester.scrollUntilVisible(
+      find.widgetWithText(ActionChip, 'Add'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    // Past the bottom navigation bar, which still overlaps the viewport edge.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -150));
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ActionChip, 'Add'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'DoorDash');

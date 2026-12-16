@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/providers.dart';
 import '../expenses/ai_service.dart';
 import 'platforms_section.dart';
+import 'sync_section.dart';
 import 'vehicles_section.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -59,6 +60,8 @@ class SettingsScreen extends ConsumerWidget {
               trailing: const Icon(Icons.key_outlined),
               onTap: () => _askKey(context, ref),
             ),
+          const Divider(),
+          const SyncSection(),
           const Divider(),
           const PlatformsSection(),
           const Divider(),

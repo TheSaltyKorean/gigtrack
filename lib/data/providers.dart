@@ -77,3 +77,11 @@ final lookupAddressesProvider = StreamProvider<bool>(
 final aiFallbackProvider = StreamProvider<bool>(
   (ref) => ref.watch(settingsRepositoryProvider).watchAiFallback(),
 );
+
+final syncEnabledProvider = StreamProvider<bool>(
+  (ref) => ref.watch(settingsRepositoryProvider).watchSyncEnabled(),
+);
+
+final lastSyncedProvider = StreamProvider<DateTime?>(
+  (ref) => ref.watch(settingsRepositoryProvider).watchLastSynced(),
+);

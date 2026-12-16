@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/sync/sync_service.dart';
 import '../features/trips/address_service.dart';
 import '../features/trips/trip_recorder.dart';
+import '../data/providers.dart';
 import 'router.dart';
 import 'theme.dart';
 
@@ -25,6 +27,11 @@ class _GigtrackAppState extends ConsumerState<GigtrackApp> {
       await ref.read(tripRecorderProvider.notifier).resumeUnfinished();
       // Retry addresses for trips recorded offline.
       await ref.read(addressServiceProvider).backfill().catchError((_) {});
+      // Pull in changes from other devices when sync is on.
+      if (ref.read(driveAuthProvider).configured &&
+          await ref.read(settingsRepositoryProvider).syncEnabled()) {
+        await ref.read(syncControllerProvider.notifier).run();
+      }
     });
   }
 

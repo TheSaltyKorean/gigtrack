@@ -13,6 +13,8 @@ class SettingsRepository {
   static const _platformsKey = 'custom_platforms';
   static const _addressKey = 'lookup_addresses';
   static const _aiKey = 'ai_fallback';
+  static const _syncKey = 'drive_sync';
+  static const _lastSyncKey = 'last_synced';
 
   Stream<String?> _watch(String key) {
     final q = _db.select(_db.appSettings)..where((t) => t.key.equals(key));
@@ -85,4 +87,17 @@ class SettingsRepository {
   Future<bool> aiFallback() async => (await _read(_aiKey)) == 'true';
 
   Future<void> setAiFallback(bool on) => _set(_aiKey, on.toString());
+
+  /// Google Drive sync. Off by default; needs a sign-in.
+  Stream<bool> watchSyncEnabled() => _watch(_syncKey).map((v) => v == 'true');
+
+  Future<bool> syncEnabled() async => (await _read(_syncKey)) == 'true';
+
+  Future<void> setSyncEnabled(bool on) => _set(_syncKey, on.toString());
+
+  Stream<DateTime?> watchLastSynced() =>
+      _watch(_lastSyncKey).map((v) => v == null ? null : DateTime.tryParse(v));
+
+  Future<void> setLastSynced(DateTime at) =>
+      _set(_lastSyncKey, at.toIso8601String());
 }

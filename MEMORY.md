@@ -9,3 +9,6 @@ Durable decisions only. Update or delete when they change; don't log history.
 - Datetimes are stored as ISO text (build.yaml) for millisecond precision; drift's default is whole seconds, which breaks LWW ordering.
 - Forks need their own Google Cloud OAuth client (package name + signing SHA-1).
 - Repo: github.com/TheSaltyKorean/gigtrack, public, MIT, `main` protected, squash merge only.
+- Tax logic: the standard mileage rate already covers gas, maintenance, insurance, car payments and car washes; only tolls, parking, phone, supplies and rider amenities are added (see `isVehicleCost`). Default rate 72.5 cents (2026) is from memory, not verified.
+- Widget tests: sqlite and file I/O are real async and hang inside testWidgets; use `settle()` in `test/test_helpers.dart` and stub file I/O.
+- Not yet verified on a real device: GPS tracking, ML Kit receipt reading, share sheet.

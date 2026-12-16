@@ -69,3 +69,7 @@ final expensesSinceProvider = StreamProvider.family<List<Expense>, DateTime>((
     ..where((t) => t.deletedAt.isNull() & t.date.isBiggerOrEqualValue(start));
   return q.watch();
 });
+
+final lookupAddressesProvider = StreamProvider<bool>(
+  (ref) => ref.watch(settingsRepositoryProvider).watchLookupAddresses(),
+);

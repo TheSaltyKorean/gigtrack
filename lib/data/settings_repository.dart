@@ -11,6 +11,7 @@ class SettingsRepository {
 
   static const _rateKey = 'mileage_rate_cents';
   static const _platformsKey = 'custom_platforms';
+  static const _addressKey = 'lookup_addresses';
 
   Stream<String?> _watch(String key) {
     final q = _db.select(_db.appSettings)..where((t) => t.key.equals(key));
@@ -67,4 +68,13 @@ class SettingsRepository {
     final custom = _custom(await _read(_platformsKey));
     await _saveCustom(custom.where((p) => p.key != key).toList());
   }
+
+  /// Whether finished trips get start and end addresses from the phone's
+  /// geocoder. On by default.
+  Stream<bool> watchLookupAddresses() =>
+      _watch(_addressKey).map((v) => v != 'false');
+
+  Future<bool> lookupAddresses() async => (await _read(_addressKey)) != 'false';
+
+  Future<void> setLookupAddresses(bool on) => _set(_addressKey, on.toString());
 }

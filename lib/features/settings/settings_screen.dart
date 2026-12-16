@@ -30,6 +30,18 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => _editRate(context, ref, rate),
           ),
           const Divider(),
+          SwitchListTile(
+            title: const Text('Look up trip addresses'),
+            subtitle: const Text(
+              'Adds start and end addresses to finished trips and your '
+              'mileage log. Uses the phone\'s geocoder, which asks Google '
+              'for the address, so coordinates leave the phone.',
+            ),
+            value: ref.watch(lookupAddressesProvider).value ?? true,
+            onChanged: (on) =>
+                ref.read(settingsRepositoryProvider).setLookupAddresses(on),
+          ),
+          const Divider(),
           const PlatformsSection(),
           const Divider(),
           ListTile(

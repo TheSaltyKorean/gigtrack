@@ -91,7 +91,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            'Trip start and end addresses are not recorded yet, so those columns are blank.',
+            'Address columns are filled when the phone can look them up; trips recorded offline are retried later.',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],

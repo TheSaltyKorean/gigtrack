@@ -7,8 +7,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gigtrack/core/distance.dart';
 import 'package:gigtrack/data/database.dart';
 import 'package:gigtrack/data/providers.dart';
+import 'package:gigtrack/features/trips/address_service.dart';
 import 'package:gigtrack/features/trips/location_source.dart';
 import 'package:gigtrack/features/trips/trip_recorder.dart';
+
+class NoLookup implements AddressLookup {
+  @override
+  Future<String?> addressFor(double latitude, double longitude) async => null;
+}
 
 class FakeSource implements LocationSource {
   final controller = StreamController<GeoSample>();

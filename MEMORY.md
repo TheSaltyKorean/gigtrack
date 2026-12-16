@@ -5,7 +5,7 @@ Durable decisions only. Update or delete when they change; don't log history.
 - Scope: mileage + expenses. Income tracking deferred. Platforms: Uber, Lyft, Favor.
 - Owner uses a Samsung Galaxy Z Fold 6; app must run 24/7 and be exempt from battery optimization.
 - Cost: must run free. OCR is on-device (ML Kit). AI fallback is optional (off by default), user's own Anthropic key in secure storage, OCR text only, default model claude-haiku-5-5 (cheapest; raw HTTP since Dart has no SDK).
-- Sync: Google Drive `appDataFolder`, last-write-wins per row with tombstones. No server.
+- Sync: Google Drive `appDataFolder`, one JSON snapshot merged last-write-wins per row (tombstones), receipts as `receipt-<name>`, no GPS points. Runs at app start and "Sync now" (no WorkManager). Needs the user's OAuth client: `--dart-define=GOOGLE_SERVER_CLIENT_ID`, see docs/SYNC_SETUP.md. Release builds need the INTERNET permission (in the main manifest).
 - Datetimes are stored as ISO text (build.yaml) for millisecond precision; drift's default is whole seconds, which breaks LWW ordering.
 - Forks need their own Google Cloud OAuth client (package name + signing SHA-1).
 - Repo: github.com/TheSaltyKorean/gigtrack, public, MIT, `main` protected, squash merge only.

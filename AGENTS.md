@@ -17,7 +17,7 @@ Flutter (Dart) Android app: gig-driver mileage and expense tracker. Open source,
 
 ## Rules
 - Android only, `minSdk` 34, target the latest stable SDK. UI must work on a Galaxy Z Fold 6 folded and unfolded.
-- Privacy: no network calls except Google Drive sync (`drive.appdata` scope only) and the optional AI fallback, which sends OCR text only, using the user's own key.
+- Privacy: no network calls except Google Drive sync (`drive.appdata` scope only), the optional AI fallback (OCR text only, user's own key) and the switchable address lookup (Android geocoder).
 - Keep running cost at zero: no paid services, no hosted backend.
 - Never commit secrets, keystores or OAuth client config.
 - Add a test for every new `lib/core/` function.

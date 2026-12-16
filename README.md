@@ -2,7 +2,7 @@
 
 Open-source Android app for gig drivers (Uber, Lyft, Favor) to track business mileage and expenses, built to cost nothing to run.
 
-> **Status: early development.** Trip recording, trip classification, receipt scanning, the dashboard and exports are built and pass automated tests, but have not yet been field-tested on a phone. Trip addresses and the optional AI fallback are built too; Google Drive sync is still to do. See the [roadmap](#roadmap).
+> **Status: early development.** Trip recording, trip classification, receipt scanning, the dashboard and exports are built and pass automated tests, but have not yet been field-tested on a phone. Trip addresses, the optional AI fallback and Google Drive sync are built too (sync needs your own free OAuth client). See the [roadmap](#roadmap).
 
 ## Why
 
@@ -61,7 +61,7 @@ Enable developer options on your phone, connect it, and run `flutter install`, o
 
 ### Running a fork with Drive sync
 
-Drive sync needs a Google Cloud OAuth client (free), which is tied to the app's package name and signing key. Create your own in Google Cloud Console, enable the Drive API, and register the `drive.appdata` scope. Don't commit client secrets or keystores; they're git-ignored.
+Drive sync needs a Google Cloud OAuth client (free), tied to the app's package name and signing key. Follow [docs/SYNC_SETUP.md](docs/SYNC_SETUP.md), then build with `--dart-define=GOOGLE_SERVER_CLIENT_ID=...`. Don't commit client IDs, secrets or keystores.
 
 ## Setting up your phone for all-day tracking
 
@@ -76,7 +76,7 @@ Android and Samsung's battery management can stop background apps. For reliable 
 - [x] Dashboard and CSV/PDF exports
 - [ ] Field-test GPS tracking and receipt reading on a real phone
 - [x] Start and end addresses for trips (free on-device geocoder)
-- [ ] Google Drive sync
+- [x] Google Drive sync (needs your own OAuth client, see [docs/SYNC_SETUP.md](docs/SYNC_SETUP.md))
 - [x] Optional AI fallback for receipts the parser can't read
 
 ## Contributing

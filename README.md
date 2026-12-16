@@ -2,7 +2,7 @@
 
 Open-source Android app for gig drivers (Uber, Lyft, Favor) to track business mileage and expenses, built to cost nothing to run.
 
-> **Status: early development.** The project is scaffolded and CI is set up. The features below are the planned MVP, not yet built. Check the [roadmap](#roadmap) for progress.
+> **Status: early development.** Trip recording, trip classification, receipt scanning, the dashboard and exports are built and pass automated tests, but have not yet been field-tested on a phone. Google Drive sync and the AI fallback are still to do. See the [roadmap](#roadmap).
 
 ## Why
 
@@ -69,12 +69,14 @@ Android and Samsung's battery management can stop background apps. For reliable 
 ## Roadmap
 
 - [x] Project scaffold, CI and branch protection
-- [ ] Database, vehicles and settings
-- [ ] Trip tracking and classification
-- [ ] Receipt scanning
-- [ ] Dashboard and exports
+- [x] Database, vehicles, mileage rate and platform settings
+- [x] Trip recording (background GPS) and classification, manual trips
+- [x] Receipt scanning (on-device OCR) and expenses
+- [x] Dashboard and CSV/PDF exports
+- [ ] Field-test GPS tracking and receipt reading on a real phone
+- [ ] Start and end addresses for trips (free on-device geocoder)
 - [ ] Google Drive sync
-- [ ] Optional AI fallback
+- [ ] Optional AI fallback for receipts the parser can't read
 
 ## Contributing
 

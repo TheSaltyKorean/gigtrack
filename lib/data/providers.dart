@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/platforms.dart';
@@ -44,3 +45,27 @@ final expenseRepositoryProvider = Provider(
 final expensesProvider = StreamProvider<List<Expense>>(
   (ref) => ref.watch(expenseRepositoryProvider).watchAll(),
 );
+
+/// Trips and expenses from [start] on, for the dashboard (the list screens
+/// cap how many they load; totals must not).
+final tripsSinceProvider = StreamProvider.family<List<Trip>, DateTime>((
+  ref,
+  start,
+) {
+  final db = ref.watch(databaseProvider);
+  final q = db.select(db.trips)
+    ..where(
+      (t) => t.deletedAt.isNull() & t.startedAt.isBiggerOrEqualValue(start),
+    );
+  return q.watch();
+});
+
+final expensesSinceProvider = StreamProvider.family<List<Expense>, DateTime>((
+  ref,
+  start,
+) {
+  final db = ref.watch(databaseProvider);
+  final q = db.select(db.expenses)
+    ..where((t) => t.deletedAt.isNull() & t.date.isBiggerOrEqualValue(start));
+  return q.watch();
+});

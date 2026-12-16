@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/platforms.dart';
 import 'database.dart';
+import 'expense_repository.dart';
 import 'settings_repository.dart';
 import 'trip_repository.dart';
 import 'vehicle_repository.dart';
@@ -34,4 +35,12 @@ final platformsProvider = StreamProvider<List<Platform>>(
 
 final tripRepositoryProvider = Provider(
   (ref) => TripRepository(ref.watch(databaseProvider)),
+);
+
+final expenseRepositoryProvider = Provider(
+  (ref) => ExpenseRepository(ref.watch(databaseProvider)),
+);
+
+final expensesProvider = StreamProvider<List<Expense>>(
+  (ref) => ref.watch(expenseRepositoryProvider).watchAll(),
 );

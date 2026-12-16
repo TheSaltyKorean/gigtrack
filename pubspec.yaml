@@ -42,6 +42,8 @@ dependencies:
   path_provider: ^2.1.6
   uuid: ^4.7.0
   intl: ^0.20.3
+  geolocator: ^14.2.0
+  permission_handler: ^13.1.1
 
 dev_dependencies:
   flutter_test:

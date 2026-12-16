@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/platforms.dart';
 import 'database.dart';
 import 'settings_repository.dart';
+import 'trip_repository.dart';
 import 'vehicle_repository.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
@@ -29,4 +30,8 @@ final mileageRateProvider = StreamProvider<double>(
 
 final platformsProvider = StreamProvider<List<Platform>>(
   (ref) => ref.watch(settingsRepositoryProvider).watchPlatforms(),
+);
+
+final tripRepositoryProvider = Provider(
+  (ref) => TripRepository(ref.watch(databaseProvider)),
 );

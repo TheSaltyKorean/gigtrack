@@ -4,7 +4,7 @@ Durable decisions only. Update or delete when they change; don't log history.
 
 - Scope: mileage + expenses. Income tracking deferred. Platforms: Uber, Lyft, Favor.
 - Owner uses a Samsung Galaxy Z Fold 6; app must run 24/7 and be exempt from battery optimization.
-- Cost: must run free. OCR is on-device (ML Kit). AI fallback is optional, user's own API key, text only.
+- Cost: must run free. OCR is on-device (ML Kit). AI fallback is optional (off by default), user's own Anthropic key in secure storage, OCR text only, default model claude-haiku-5-5 (cheapest; raw HTTP since Dart has no SDK).
 - Sync: Google Drive `appDataFolder`, last-write-wins per row with tombstones. No server.
 - Datetimes are stored as ISO text (build.yaml) for millisecond precision; drift's default is whole seconds, which breaks LWW ordering.
 - Forks need their own Google Cloud OAuth client (package name + signing SHA-1).

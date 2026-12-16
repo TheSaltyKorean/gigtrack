@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/providers.dart';
+import '../expenses/ai_service.dart';
 import 'platforms_section.dart';
 import 'vehicles_section.dart';
 
@@ -41,6 +42,23 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (on) =>
                 ref.read(settingsRepositoryProvider).setLookupAddresses(on),
           ),
+          const Divider(),
+          SwitchListTile(
+            title: const Text('AI fallback for receipts'),
+            subtitle: const Text(
+              'Off by default. When the on-device reader is unsure, sends only '
+              'the recognized text (never the photo) to Claude, billed to '
+              'your own API key. A scan costs a fraction of a cent.',
+            ),
+            value: ref.watch(aiFallbackProvider).value ?? false,
+            onChanged: (on) => _toggleAi(context, ref, on),
+          ),
+          if (ref.watch(aiFallbackProvider).value ?? false)
+            ListTile(
+              title: const Text('Change API key'),
+              trailing: const Icon(Icons.key_outlined),
+              onTap: () => _askKey(context, ref),
+            ),
           const Divider(),
           const PlatformsSection(),
           const Divider(),
@@ -94,5 +112,54 @@ class SettingsScreen extends ConsumerWidget {
     if (value != null) {
       await ref.read(settingsRepositoryProvider).setMileageRateCents(value);
     }
+  }
+
+  Future<void> _toggleAi(BuildContext context, WidgetRef ref, bool on) async {
+    final settings = ref.read(settingsRepositoryProvider);
+    if (!on) {
+      await settings.setAiFallback(false);
+      await ref.read(aiKeyStoreProvider).clear();
+      return;
+    }
+    if (await _askKey(context, ref)) await settings.setAiFallback(true);
+  }
+
+  /// Returns true if a key was saved.
+  Future<bool> _askKey(BuildContext context, WidgetRef ref) async {
+    final controller = TextEditingController();
+    final key = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Anthropic API key'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          obscureText: true,
+          autocorrect: false,
+          decoration: const InputDecoration(
+            labelText: 'API key',
+            helperText:
+                'Stored encrypted on this phone only. Create one at '
+                'console.anthropic.com.',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () {
+              final v = controller.text.trim();
+              if (v.isNotEmpty) Navigator.pop(context, v);
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    if (key == null) return false;
+    await ref.read(aiKeyStoreProvider).write(key);
+    return true;
   }
 }
